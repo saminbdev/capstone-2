@@ -1,0 +1,20 @@
+package com.pluralsight;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
+        while (running) {
+            System.out.println("HOME\n" + "1) New Order\n" + "0) Exit\n" + "Enter your answer here: ");
+            String choice = scanner.nextLine();
+            switch (choice) {
+                case "1" : System.out.println("Order coming up!"); break;
+                case "0" : System.out.println("Bye, have a good day!"); running = false; break;
+                default: System.out.println("Your choice is invalid. Please try again"); break;
+            }
+
+        }
+    }
+
+}
