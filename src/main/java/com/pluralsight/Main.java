@@ -15,6 +15,9 @@ public class Main {
             }
 
         }
+        Drink drink1 = new Drink(Size.SMALL,"Lemonade");
+        Drink drink2 = new Drink(Size.LARGE,"COLA");
+        Chip chip1 = new Chip("BBQ");
     }
 
 }
