@@ -21,7 +21,6 @@ public class Main {
                                 System.out.println("Sandwich added!");
                                 break;
                             case "2":
-                                System.out.println("Drink added!");
                                 System.out.println("SIZE MENU:\n" + "1)SMALL\n" + "2)MEDIUM\n" + "3)LARGE\n" + "Enter your size choice\n");
                                 String sizeChoice = scanner.nextLine();
                                 Size size = null;
@@ -37,8 +36,8 @@ public class Main {
                                     Drink drink = new Drink(size, flavor);
                                     order.addDrink(drink);
                                     System.out.println("Drink added!");
-                                    break;
                                 }
+                                break;
                             case "3":
                                 System.out.println("Chips added!");
                                 break;
