@@ -22,7 +22,23 @@ public class Main {
                                 break;
                             case "2":
                                 System.out.println("Drink added!");
-                                break;
+                                System.out.println("SIZE MENU:\n" + "1)SMALL\n" + "2)MEDIUM\n" + "3)LARGE\n" + "Enter your size choice\n");
+                                String sizeChoice = scanner.nextLine();
+                                Size size = null;
+                                switch (sizeChoice) {
+                                    case "1" : size = Size.SMALL; break;
+                                    case "2" : size = Size.MEDIUM; break;
+                                    case "3" : size = Size.LARGE; break;
+                                    default:System.out.println("Invalid Size! Try Again"); break;
+                                }
+                                if (size != null) {
+                                    System.out.println("What flavor?");
+                                    String flavor = scanner.nextLine();
+                                    Drink drink = new Drink(size, flavor);
+                                    order.addDrink(drink);
+                                    System.out.println("Drink added!");
+                                    break;
+                                }
                             case "3":
                                 System.out.println("Chips added!");
                                 break;
@@ -49,8 +65,8 @@ public class Main {
             }
 
         }
-    }
 
+    }
 
 }
 
