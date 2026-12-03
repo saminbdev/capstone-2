@@ -6,6 +6,7 @@ import java.util.ArrayList;
 public class Order {
     private ArrayList<Drink> drinks = new ArrayList<>();
     private ArrayList<Chip> chips = new ArrayList<>();
+    private ArrayList<Sandwich> sandwiches = new ArrayList<>();
 
     public void addDrink(Drink drink) {
         this.drinks.add(drink);
@@ -15,6 +16,7 @@ public class Order {
         this.chips.add(chip);
     }
 
+    public void addSandwich(Sandwich sandwich){this.sandwiches.add(sandwich);}
 
     public double getTotal() {
         double total = 0;
@@ -23,6 +25,9 @@ public class Order {
         }
         for (Chip c : this.chips) {
             total += c.getPrice();
+        }
+        for (Sandwich s :this.sandwiches) {
+            total += s.getPrice();
         }
         return total;
 

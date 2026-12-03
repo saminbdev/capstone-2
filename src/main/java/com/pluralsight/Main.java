@@ -23,23 +23,24 @@ public class Main {
 
         }
 
-        //       Drink drink1 = new Drink(Size.SMALL,"Lemonade");
-        //      Drink drink2 = new Drink(Size.LARGE,"COLA");
-        //       Chip chip1 = new Chip("BBQ");
-
-        //      Order order = new Order();
-        //       order.addDrink(drink1);
-        //       order.addDrink(drink2);
-        //       order.addChip(chip1);
-        //      order.getTotal();
-        //      System.out.println(order.getTotal());
-        //  }
-
+        Drink drink1 = new Drink(Size.SMALL, "Lemonade");
+        Drink drink2 = new Drink(Size.LARGE, "COLA");
+        Chip chip1 = new Chip("BBQ");
         Sandwich sandwich = new Sandwich(Size.MEDIUM);
         sandwich.addMeat(new Meat(MeatType.STEAK, true));
         sandwich.addMeat(new Meat(MeatType.SALAMI, false));
+
+        Order order = new Order();
+        order.addDrink(drink1);
+        order.addDrink(drink2);
+        order.addChip(chip1);
+        order.addSandwich(sandwich);
+
+
         System.out.println(sandwich.getPrice());
-
-
+        System.out.println(order.getTotal());
     }
+
+
 }
+
