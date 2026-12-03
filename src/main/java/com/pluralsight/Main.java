@@ -10,7 +10,34 @@ public class Main {
             String choice = scanner.nextLine();
             switch (choice) {
                 case "1":
-                    System.out.println("Order coming up!");
+                    System.out.println("Starting new order!");
+                    Order order = new Order();
+                    boolean ordering = true;
+                    while (ordering) {
+                        System.out.println("ORDER:\n" + "1)Add Sandwich\n" + "2)Add Drink\n" + "3)Add Chips\n" + "4)Checking out\n" + "0)Cancel Order\n" + "Enter answer choice here: ");
+                        String orderChoice = scanner.nextLine();
+                        switch (orderChoice) {
+                            case "1":
+                                System.out.println("Sandwich added!");
+                                break;
+                            case "2":
+                                System.out.println("Drink added!");
+                                break;
+                            case "3":
+                                System.out.println("Chips added!");
+                                break;
+                            case "4":
+                                System.out.println("Checking out: " + order.getTotal());
+                                ordering = false;
+                                break;
+                            case "0":
+                                System.out.println("Cancel Order");
+                                ordering = false;
+                                break;
+                            default:
+                                System.out.println("Invalid choice! Try Again!");
+                        }
+                    }
                     break;
                 case "0":
                     System.out.println("Bye, have a good day!");
@@ -22,23 +49,6 @@ public class Main {
             }
 
         }
-
-        Drink drink1 = new Drink(Size.SMALL, "Lemonade");
-        Drink drink2 = new Drink(Size.LARGE, "COLA");
-        Chip chip1 = new Chip("BBQ");
-        Sandwich sandwich = new Sandwich(Size.MEDIUM);
-        sandwich.addMeat(new Meat(MeatType.STEAK, true));
-        sandwich.addMeat(new Meat(MeatType.SALAMI, false));
-
-        Order order = new Order();
-        order.addDrink(drink1);
-        order.addDrink(drink2);
-        order.addChip(chip1);
-        order.addSandwich(sandwich);
-
-
-        System.out.println(sandwich.getPrice());
-        System.out.println(order.getTotal());
     }
 
 
