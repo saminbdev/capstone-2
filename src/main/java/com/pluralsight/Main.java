@@ -39,6 +39,10 @@ public class Main {
                                 }
                                 break;
                             case "3":
+                                System.out.println("What kind of chips?");
+                                String chipType = scanner.nextLine();
+                                Chip chip = new Chip(chipType);
+                                order.addChip(chip);
                                 System.out.println("Chips added!");
                                 break;
                             case "4":
