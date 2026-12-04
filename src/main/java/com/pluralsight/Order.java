@@ -20,6 +20,10 @@ public class Order {
         this.sandwiches.add(sandwich);
     }
 
+    public boolean isEmpty () {
+        return sandwiches.isEmpty() && drinks.isEmpty() && chips.isEmpty();
+    }
+
     public double getTotal() {
         double total = 0;
         for (Drink d : this.drinks) {

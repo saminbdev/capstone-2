@@ -177,6 +177,10 @@ public class Main {
                                 break;
 
                             case "4":
+                                if (order.isEmpty()) {
+                                    System.out.println("Your order is empty! Add an item first.");
+                                    break;
+                            }
                                 System.out.println("CHECKOUT:\n" + order.getOrderDetails());
                                 System.out.println("1)Confirm\n" + "0)Cancel\n");
                                 String confirmChoice = scanner.nextLine();
