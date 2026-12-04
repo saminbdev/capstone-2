@@ -42,8 +42,8 @@ public class Meat {
     @Override
     public String toString() {
         if (extra) {
-            return meatType + "(extra";
+            return meatType + "(extra)";
         }
-        return meatType + " (extra)";
+        return meatType + "";
     }
 }

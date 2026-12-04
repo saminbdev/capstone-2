@@ -18,14 +18,21 @@ public class Main {
                         String orderChoice = scanner.nextLine();
                         switch (orderChoice) {
                             case "1":
-                                System.out.println("SIZE MENU:\n" + "1)4\n" +"2)8\n" + "3)12\n" + "Enter your size choice:\n" );
+                                System.out.println("SIZE MENU:\n" + "1)4\n" + "2)8\n" + "3)12\n" + "Enter your size choice:\n");
                                 String sandwichChoice = scanner.nextLine();
                                 Size sandwichSize = null;
-                                switch(sandwichChoice) {
-                                    case "1" : sandwichSize = Size.SMALL; break;
-                                    case "2" : sandwichSize = Size.MEDIUM; break;
-                                    case "3" : sandwichSize = Size.LARGE; break;
-                                    default:System.out.println("Invalid Size! Try Again!");
+                                switch (sandwichChoice) {
+                                    case "1":
+                                        sandwichSize = Size.SMALL;
+                                        break;
+                                    case "2":
+                                        sandwichSize = Size.MEDIUM;
+                                        break;
+                                    case "3":
+                                        sandwichSize = Size.LARGE;
+                                        break;
+                                    default:
+                                        System.out.println("Invalid Size! Try Again!");
                                 }
                                 if (sandwichSize != null) {
                                     Sandwich sandwich = new Sandwich(sandwichSize);
@@ -35,20 +42,35 @@ public class Main {
                                         String meatChoice = scanner.nextLine();
                                         MeatType meatType = null;
                                         switch (meatChoice) {
-                                            case "1" : meatType = MeatType.STEAK; break;
-                                            case "2" : meatType = MeatType.HAM; break;
-                                            case "3" : meatType = MeatType.SALAMI; break;
-                                            case "4" : meatType = MeatType.ROAST_BEEF; break;
-                                            case "5" : meatType = MeatType.CHICKEN;break;
-                                            case "6" : meatType = MeatType.BACON; break;
-                                            case "0" : addingMeats = false; break;
-                                            default: System.out.println("Invalid Meat! Please try again!");
+                                            case "1":
+                                                meatType = MeatType.STEAK;
+                                                break;
+                                            case "2":
+                                                meatType = MeatType.HAM;
+                                                break;
+                                            case "3":
+                                                meatType = MeatType.SALAMI;
+                                                break;
+                                            case "4":
+                                                meatType = MeatType.ROAST_BEEF;
+                                                break;
+                                            case "5":
+                                                meatType = MeatType.CHICKEN;
+                                                break;
+                                            case "6":
+                                                meatType = MeatType.BACON;
+                                                break;
+                                            case "0":
+                                                addingMeats = false;
+                                                break;
+                                            default:
+                                                System.out.println("Invalid Meat! Please try again!");
                                         }
                                         if (meatType != null) {
                                             System.out.println("Do you want extra meat? (y/n)");
                                             String extraMeat = scanner.nextLine();
                                             boolean extra = extraMeat.equalsIgnoreCase("y");
-                                            sandwich.addMeat(new Meat(meatType,extra));
+                                            sandwich.addMeat(new Meat(meatType, extra));
                                             System.out.println("Meat Added!");
                                         }
                                     }
@@ -61,10 +83,18 @@ public class Main {
                                 String sizeChoice = scanner.nextLine();
                                 Size size = null;
                                 switch (sizeChoice) {
-                                    case "1" : size = Size.SMALL; break;
-                                    case "2" : size = Size.MEDIUM; break;
-                                    case "3" : size = Size.LARGE; break;
-                                    default:System.out.println("Invalid Size! Try Again!"); break;
+                                    case "1":
+                                        size = Size.SMALL;
+                                        break;
+                                    case "2":
+                                        size = Size.MEDIUM;
+                                        break;
+                                    case "3":
+                                        size = Size.LARGE;
+                                        break;
+                                    default:
+                                        System.out.println("Invalid Size! Try Again!");
+                                        break;
                                 }
                                 if (size != null) {
                                     System.out.println("What flavor?");
@@ -81,12 +111,20 @@ public class Main {
                                 order.addChip(chip);
                                 System.out.println("Chips added!");
                                 break;
+
                             case "4":
                                 System.out.println("CHECKOUT:\n" + order.getOrderDetails());
+                                System.out.println("1)Confirm\n" + "0)Cancel\n");
+                                String confirmChoice = scanner.nextLine();
+                                if (confirmChoice.equals("1")) {
+                                    System.out.println("Order Confirmed! Receipt saved");
+                                }else {
+                                    System.out.println("Order Cancelled");
+                                }
                                 ordering = false;
                                 break;
                             case "0":
-                                System.out.println("Cancel Order");
+                                System.out.println("Do you want to cancel the order?");
                                 ordering = false;
                                 break;
                             default:
