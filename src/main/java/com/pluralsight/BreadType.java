@@ -1,5 +1,5 @@
 package com.pluralsight;
 
 public enum BreadType {
-    WHITE,WHEAT,RYE,WRAP
+    WHITE, WHEAT, RYE, WRAP
 }

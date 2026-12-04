@@ -10,19 +10,19 @@ public class Drink {
     }
 
     public double getPrice() {
-        if (this.size ==Size.SMALL) {
+        if (this.size == Size.SMALL) {
             return 2.00;
-        } else if (this.size ==Size.MEDIUM) {
+        } else if (this.size == Size.MEDIUM) {
             return 2.50;
-        } else if (this.size ==Size.LARGE) {
+        } else if (this.size == Size.LARGE) {
             return 3.00;
-        }else {
+        } else {
             return 0;
         }
     }
 
     @Override
     public String toString() {
-        return size + " "  + flavor + " - $" + getPrice();
+        return size + " " + flavor + " - $" + getPrice();
     }
 }

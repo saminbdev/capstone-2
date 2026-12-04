@@ -43,7 +43,7 @@ public class Sandwich {
 
     @Override
     public String toString() {
-        return size + " Sandwich " +  meats + " "  + regularToppings + " - $" + getPrice();
+        return size + " Sandwich " + meats + " " + regularToppings + " - $" + getPrice();
     }
 }
 

@@ -1,4 +1,5 @@
 package com.pluralsight;
+
 import java.util.Scanner;
 
 public class Main {
@@ -18,7 +19,7 @@ public class Main {
                         String orderChoice = scanner.nextLine();
                         switch (orderChoice) {
                             case "1":
-                                System.out.println("SIZE MENU:\n" + "1)4\n" + "2)8\n" + "3)12\n" + "Enter your size choice:\n");
+                                System.out.println("SIZE MENU:\n" + "1)4\n" + "2)8\n" + "3)12\n" + "Enter your size choice: ");
                                 String sandwichChoice = scanner.nextLine();
                                 Size sandwichSize = null;
                                 switch (sandwichChoice) {
@@ -38,7 +39,7 @@ public class Main {
                                     Sandwich sandwich = new Sandwich(sandwichSize);
                                     boolean addingMeats = true;
                                     while (addingMeats) {
-                                        System.out.println("1)Steak\n" + "2)Ham\n" + "3)Salami\n" + "4)Roast Beef\n" + "5)Chicken\n" + "6)Bacon\n" + "0)Done");
+                                        System.out.println("1)Steak\n" + "2)Ham\n" + "3)Salami\n" + "4)Roast Beef\n" + "5)Chicken\n" + "6)Bacon\n" + "0)Done\n" + "Enter your meat choice: ");
                                         String meatChoice = scanner.nextLine();
                                         MeatType meatType = null;
                                         switch (meatChoice) {
@@ -74,12 +75,55 @@ public class Main {
                                             System.out.println("Meat Added!");
                                         }
                                     }
+                                    boolean addingToppings = true;
+                                    while (addingToppings) {
+                                        System.out.println("1)Lettuce\n" + "2)Peppers\n" + "3)Onions\n" + "4)Tomatoes\n" + "5)Jalapenos\n" + "6)Cucumbers\n" + "7)Pickles\n" + "8)Guacamole\n" + "9)Mushrooms\n" + "0)Done\n" + "Enter your topping choice: ");
+                                        String toppingChoice = scanner.nextLine();
+                                        RegularTopping topping = null;
+                                        switch (toppingChoice) {
+                                            case "1":
+                                                topping = RegularTopping.LETTUCE;
+                                                break;
+                                            case "2":
+                                                topping = RegularTopping.PEPPERS;
+                                                break;
+                                            case "3":
+                                                topping = RegularTopping.ONIONS;
+                                                break;
+                                            case "4":
+                                                topping = RegularTopping.TOMATOES;
+                                                break;
+                                            case "5":
+                                                topping = RegularTopping.JALAPENOS;
+                                                break;
+                                            case "6":
+                                                topping = RegularTopping.CUCUMBERS;
+                                                break;
+                                            case "7":
+                                                topping = RegularTopping.PICKLES;
+                                                break;
+                                            case "8":
+                                                topping = RegularTopping.GUACAMOLE;
+                                                break;
+                                            case "9":
+                                                topping = RegularTopping.MUSHROOMS;
+                                                break;
+                                            case "0":
+                                                addingToppings = false;
+                                                break;
+                                            default:
+                                                System.out.println("Invalid topping! Try again!");
+                                        }
+                                        if (topping != null) {
+                                            sandwich.addRegularToppings(topping);
+                                        }
+                                    }
                                     order.addSandwich(sandwich);
                                     System.out.println("Sandwich added!");
                                 }
                                 break;
                             case "2":
-                                System.out.println("SIZE MENU:\n" + "1)SMALL\n" + "2)MEDIUM\n" + "3)LARGE\n" + "Enter your size choice:\n");
+                                System.out.println("SIZE MENU:\n" + "1)SMALL\n" + "2)MEDIUM\n" + "3)LARGE\n" + "Enter your size choice: ");
                                 String sizeChoice = scanner.nextLine();
                                 Size size = null;
                                 switch (sizeChoice) {
@@ -119,13 +163,13 @@ public class Main {
                                 if (confirmChoice.equals("1")) {
                                     ReceiptWriter.saveReceipt(order);
                                     System.out.println("Order Confirmed! Receipt saved");
-                                }else {
+                                } else {
                                     System.out.println("Order Cancelled");
                                 }
                                 ordering = false;
                                 break;
                             case "0":
-                                System.out.println("Do you want to cancel the order?");
+                                System.out.println("Order Cancelled!");
                                 ordering = false;
                                 break;
                             default:

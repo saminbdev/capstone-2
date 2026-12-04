@@ -16,7 +16,9 @@ public class Order {
         this.chips.add(chip);
     }
 
-    public void addSandwich(Sandwich sandwich){this.sandwiches.add(sandwich);}
+    public void addSandwich(Sandwich sandwich) {
+        this.sandwiches.add(sandwich);
+    }
 
     public double getTotal() {
         double total = 0;
@@ -26,25 +28,25 @@ public class Order {
         for (Chip c : this.chips) {
             total += c.getPrice();
         }
-        for (Sandwich s :this.sandwiches) {
+        for (Sandwich s : this.sandwiches) {
             total += s.getPrice();
         }
         return total;
     }
+
     public String getOrderDetails() {
         String details = "";
         for (Sandwich s : this.sandwiches) {
             details += s + "\n";
-        } for (Drink d : this.drinks) {
+        }
+        for (Drink d : this.drinks) {
             details += d + "\n";
-        } for (Chip c: this.chips) {
+        }
+        for (Chip c : this.chips) {
             details += c + "\n";
         }
         details += "TOTAL: $" + getTotal();
-            return details;
+        return details;
 
     }
-
-
-
 }

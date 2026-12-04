@@ -6,6 +6,7 @@ public class Chip {
     public Chip(String chipType) {
         this.chipType = chipType;
     }
+
     public double getPrice() {
         return 1.50;
     }
