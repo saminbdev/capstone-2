@@ -18,7 +18,19 @@ public class Main {
                         String orderChoice = scanner.nextLine();
                         switch (orderChoice) {
                             case "1":
-                                System.out.println("Sandwich added!");
+                                System.out.println("SIZE MENU:\n" + "1)4\n" +"2)8\n" + "3)12\n" + "Enter your size choice:\n" );
+                                String sandwichChoice = scanner.nextLine();
+                                Size sandwichSize = null;
+                                switch(sandwichChoice) {
+                                    case "1" : sandwichSize = Size.SMALL; break;
+                                    case "2" : sandwichSize = Size.MEDIUM; break;
+                                    case "3" : sandwichSize = Size.LARGE; break;
+                                    default:System.out.println("Invalid Size! Try Again!");
+                                }
+                                if (sandwichSize != null) {
+                                    Sandwich sandwich = new Sandwich(sandwichSize);
+                                    order.addSandwich(sandwich);
+                                }
                                 break;
                             case "2":
                                 System.out.println("SIZE MENU:\n" + "1)SMALL\n" + "2)MEDIUM\n" + "3)LARGE\n" + "Enter your size choice\n");
@@ -28,7 +40,7 @@ public class Main {
                                     case "1" : size = Size.SMALL; break;
                                     case "2" : size = Size.MEDIUM; break;
                                     case "3" : size = Size.LARGE; break;
-                                    default:System.out.println("Invalid Size! Try Again"); break;
+                                    default:System.out.println("Invalid Size! Try Again!"); break;
                                 }
                                 if (size != null) {
                                     System.out.println("What flavor?");
