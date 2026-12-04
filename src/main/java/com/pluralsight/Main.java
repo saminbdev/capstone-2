@@ -117,6 +117,7 @@ public class Main {
                                 System.out.println("1)Confirm\n" + "0)Cancel\n");
                                 String confirmChoice = scanner.nextLine();
                                 if (confirmChoice.equals("1")) {
+                                    ReceiptWriter.saveReceipt(order);
                                     System.out.println("Order Confirmed! Receipt saved");
                                 }else {
                                     System.out.println("Order Cancelled");
