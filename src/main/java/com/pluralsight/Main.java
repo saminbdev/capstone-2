@@ -29,7 +29,31 @@ public class Main {
                                 }
                                 if (sandwichSize != null) {
                                     Sandwich sandwich = new Sandwich(sandwichSize);
+                                    boolean addingMeats = true;
+                                    while (addingMeats) {
+                                        System.out.println("1)Steak\n" + "2)Ham\n" + "3)Salami\n" + "4)Roast Beef\n" + "5)Chicken\n" + "6)Bacon\n" + "0)Done");
+                                        String meatChoice = scanner.nextLine();
+                                        MeatType meatType = null;
+                                        switch (meatChoice) {
+                                            case "1" : meatType = MeatType.STEAK; break;
+                                            case "2" : meatType = MeatType.HAM; break;
+                                            case "3" : meatType = MeatType.SALAMI; break;
+                                            case "4" : meatType = MeatType.ROAST_BEEF; break;
+                                            case "5" : meatType = MeatType.CHICKEN;break;
+                                            case "6" : meatType = MeatType.BACON; break;
+                                            case "0" : addingMeats = false; break;
+                                            default: System.out.println("Invalid Meat! Please try again!");
+                                        }
+                                        if (meatType != null) {
+                                            System.out.println("Do you want extra meat? (y/n)");
+                                            String extraMeat = scanner.nextLine();
+                                            boolean extra = extraMeat.equalsIgnoreCase("y");
+                                            sandwich.addMeat(new Meat(meatType,extra));
+                                            System.out.println("Meat Added!");
+                                        }
+                                    }
                                     order.addSandwich(sandwich);
+                                    System.out.println("Sandwich added!");
                                 }
                                 break;
                             case "2":
