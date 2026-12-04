@@ -14,6 +14,12 @@ public class Sandwich {
     }
 
     public void addMeat(Meat meat) {
+        for(Meat m : this.meats) {
+            if (m.getMeatType() == meat.getMeatType()) {
+                System.out.println("You already added: " + meat.getMeatType());
+                return;
+            }
+        }
         this.meats.add(meat);
     }
 
