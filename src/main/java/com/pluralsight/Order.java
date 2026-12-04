@@ -49,7 +49,7 @@ public class Order {
         for (Chip c : this.chips) {
             details += c + "\n";
         }
-        details += "TOTAL: $" + getTotal();
+        details += "TOTAL: $" + String.format("%.2f",getTotal());
         return details;
 
     }

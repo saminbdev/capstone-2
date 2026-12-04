@@ -51,7 +51,7 @@ public class Sandwich {
 
     @Override
     public String toString() {
-        return size + " " + breadType + " Sandwich " + meats + " " + regularToppings + " - $" + getPrice();
+        return size + " " + breadType + " Sandwich " + meats + " " + regularToppings + " - $" + String.format("%.2f", getPrice());
     }
 }
 

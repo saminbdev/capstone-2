@@ -13,6 +13,6 @@ public class Chip {
 
     @Override
     public String toString() {
-        return chipType + " - $" + getPrice();
+        return chipType + " - $" + String.format("%.2f",getPrice());
     }
 }
