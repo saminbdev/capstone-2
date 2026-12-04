@@ -1,0 +1,3 @@
+SMALL Sandwich [STEAK(extra), STEAK] [] - $8.0
+SMALL Cola - $2.0
+TOTAL: $10.0
