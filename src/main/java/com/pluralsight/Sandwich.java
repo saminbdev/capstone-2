@@ -4,11 +4,13 @@ import java.util.ArrayList;
 
 public class Sandwich {
     private Size size;
+    private BreadType breadType;
     private ArrayList<Meat> meats = new ArrayList<>();
     private ArrayList<RegularTopping> regularToppings = new ArrayList<>();
 
-    public Sandwich(Size size) {
+    public Sandwich(Size size, BreadType breadType) {
         this.size = size;
+        this.breadType = breadType;
     }
 
     public void addMeat(Meat meat) {
@@ -43,7 +45,7 @@ public class Sandwich {
 
     @Override
     public String toString() {
-        return size + " Sandwich " + meats + " " + regularToppings + " - $" + getPrice();
+        return size + " " + breadType + " Sandwich " + meats + " " + regularToppings + " - $" + getPrice();
     }
 }
 

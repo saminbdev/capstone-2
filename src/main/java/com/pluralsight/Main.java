@@ -35,8 +35,28 @@ public class Main {
                                     default:
                                         System.out.println("Invalid Size! Try Again!");
                                 }
-                                if (sandwichSize != null) {
-                                    Sandwich sandwich = new Sandwich(sandwichSize);
+                                System.out.println("BREAD:\n" + "1)White\n" + "2)Wheat\n" + "3)Rye\n" + "4)Wrap\n" + "Enter your bread choice: ");
+                                String breadChoice = scanner.nextLine();
+                                BreadType breadType = null;
+                                switch (breadChoice) {
+                                    case "1":
+                                        breadType = BreadType.WHITE;
+                                        break;
+                                    case "2":
+                                        breadType = BreadType.WHEAT;
+                                        break;
+                                    case "3":
+                                        breadType = BreadType.RYE;
+                                        break;
+                                    case "4":
+                                        breadType = BreadType.WRAP;
+                                        break;
+                                    default:
+                                        System.out.println("Invalid bread! Try Again!");
+                                }
+                                if (sandwichSize != null && breadType != null) {
+                                    Sandwich sandwich = new Sandwich(sandwichSize, breadType);
+
                                     boolean addingMeats = true;
                                     while (addingMeats) {
                                         System.out.println("1)Steak\n" + "2)Ham\n" + "3)Salami\n" + "4)Roast Beef\n" + "5)Chicken\n" + "6)Bacon\n" + "0)Done\n" + "Enter your meat choice: ");
