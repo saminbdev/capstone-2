@@ -39,8 +39,11 @@ public class Sandwich {
             total += m.getPrice(this.size);
         }
         return total;
+    }
 
-
+    @Override
+    public String toString() {
+        return size + " Sandwich " +  meats + " "  + regularToppings + " - $" + getPrice();
     }
 }
 

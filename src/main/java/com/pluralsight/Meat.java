@@ -38,4 +38,12 @@ public class Meat {
         }
         return total;
     }
+
+    @Override
+    public String toString() {
+        if (extra) {
+            return meatType + "(extra";
+        }
+        return meatType + " (extra)";
+    }
 }

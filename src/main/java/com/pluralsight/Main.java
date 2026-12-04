@@ -57,7 +57,7 @@ public class Main {
                                 }
                                 break;
                             case "2":
-                                System.out.println("SIZE MENU:\n" + "1)SMALL\n" + "2)MEDIUM\n" + "3)LARGE\n" + "Enter your size choice\n");
+                                System.out.println("SIZE MENU:\n" + "1)SMALL\n" + "2)MEDIUM\n" + "3)LARGE\n" + "Enter your size choice:\n");
                                 String sizeChoice = scanner.nextLine();
                                 Size size = null;
                                 switch (sizeChoice) {
@@ -82,7 +82,7 @@ public class Main {
                                 System.out.println("Chips added!");
                                 break;
                             case "4":
-                                System.out.println("Checking out: " + order.getTotal());
+                                System.out.println("CHECKOUT:\n" + order.getOrderDetails());
                                 ordering = false;
                                 break;
                             case "0":

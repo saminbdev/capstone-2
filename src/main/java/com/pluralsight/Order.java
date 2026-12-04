@@ -30,8 +30,21 @@ public class Order {
             total += s.getPrice();
         }
         return total;
+    }
+    public String getOrderDetails() {
+        String details = "";
+        for (Sandwich s : this.sandwiches) {
+            details += s + "\n";
+        } for (Drink d : this.drinks) {
+            details += d + "\n";
+        } for (Chip c: this.chips) {
+            details += c + "\n";
+        }
+        details += "TOTAL: $" + getTotal();
+            return details;
 
     }
+
 
 
 }
